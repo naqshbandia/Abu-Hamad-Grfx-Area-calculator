@@ -255,6 +255,14 @@ export function buildRegistrationWhatsAppUrl(params: {
   return `https://wa.me/${target}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+export function buildGuidanceWhatsAppUrl(prefillMessage: string): string {
+  return `https://wa.me/${LICENSE_CONFIG.whatsappIntl}?text=${encodeURIComponent(prefillMessage)}`;
+}
+
+export function buildGuidanceWhatsAppUrl(prefillMessage: string): string {
+  return `https://wa.me/${LICENSE_CONFIG.whatsappIntl}?text=${encodeURIComponent(prefillMessage)}`;
+}
+
 export function buildSendCodeWhatsAppUrl(params: {
   customerName: string;
   phone: string;

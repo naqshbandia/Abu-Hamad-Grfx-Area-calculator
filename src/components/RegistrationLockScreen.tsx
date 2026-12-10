@@ -15,6 +15,7 @@ import type { Language, TranslationStrings } from '../lib/i18n';
 import {
   LICENSE_CONFIG,
   type StoredLicenseState,
+  buildGuidanceWhatsAppUrl,
   buildRegistrationWhatsAppUrl,
   clearLicenseState,
   normalizePhoneDigits,
@@ -458,9 +459,23 @@ export const RegistrationLockScreen: React.FC<RegistrationLockScreenProps> = ({
           )}
         </section>
 
-        {/* Quiet Footer */}
-        <footer className="text-center text-xs text-slate-500">
-          Abu-Hamad Grfx · Area Calculator
+        {/* Guidance & Custom App Contact Footer */}
+        <footer className="space-y-2.5 text-center">
+          <div className="rounded-2xl border border-emerald-200 bg-white px-4 py-3 shadow-xs">
+            <p className="text-xs font-bold text-emerald-950">{t.guidanceHeading}</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{t.guidanceBody}</p>
+            <a
+              href={buildGuidanceWhatsAppUrl(t.guidanceWhatsAppPrefill)}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="mt-2.5 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>{t.guidanceBtn}</span>
+            </a>
+          </div>
+          <p className="text-xs text-slate-500">Abu-Hamad Grfx · Area Calculator</p>
         </footer>
       </div>
     </div>

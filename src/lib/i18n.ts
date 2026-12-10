@@ -115,6 +115,10 @@ export interface TranslationStrings {
   lockInvalidCodeErr: string;
   lockUnlockedMember: string;
   ownerPortalBtn: string;
+  guidanceHeading: string;
+  guidanceBody: string;
+  guidanceBtn: string;
+  guidanceWhatsAppPrefill: string;
   guideTitle: string;
   guideFormulaTitle: string;
   guideFormulaDesc: string;
@@ -239,6 +243,11 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     lockInvalidCodeErr: 'Invalid unlock code. Please verify your mobile number, Device ID, and code.',
     lockUnlockedMember: 'Lifetime License',
     ownerPortalBtn: 'Owner Portal',
+    guidanceHeading: 'Need guidance, consultation, or a custom business app?',
+    guidanceBody: 'Contact Abu-Hamad Grfx on WhatsApp for help or fast digital systems for your business.',
+    guidanceBtn: 'WhatsApp: 0332-9106002',
+    guidanceWhatsAppPrefill:
+      'Assalam-o-Alaikum Qudrat Ullah Bhai! I need guidance / consultation regarding Abu-Hamad Grfx Area Calculator or a custom business system.',
     guideTitle: 'Survey Reference & Conversion Guide',
     guideFormulaTitle: 'Three-Side Triangle Area Formula',
     guideFormulaDesc: 'Divide irregular land plots into triangles, measure all three sides (a, b, c) of each triangle, then sum the individual areas.',
@@ -385,6 +394,11 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     lockInvalidCodeErr: 'غلط کوڈ! براہ کرم اپنا درست موبائل نمبر، ڈیوائس آئی ڈی اور ان لاک کوڈ چیک کریں۔',
     lockUnlockedMember: 'لائف ٹائم ممبر',
     ownerPortalBtn: 'ایڈمن کوڈ پینل',
+    guidanceHeading: 'رہنمائی، مشورہ یا اپنے کاروبار کے لیے تیز سسٹم بنوانا چاہتے ہیں؟',
+    guidanceBody: 'ایپ کے استعمال میں رہنمائی یا اپنے کاروبار کے لیے ڈیجیٹل سسٹم بنوانے کے لیے رابطہ کریں۔',
+    guidanceBtn: 'واٹس ایپ رابطہ: 0332-9106002',
+    guidanceWhatsAppPrefill:
+      'السلام علیکم قدرت اللہ بھائی! مجھے Abu-Hamad Grfx Area Calculator کے حوالے سے رہنمائی / مشورہ درکار ہے۔',
     guideTitle: 'زمینی پیمائش اور پیمانہ گائیڈ',
     guideFormulaTitle: 'تین اضلاع سے مثلث کا رقبہ نکالنے کا طریقہ',
     guideFormulaDesc: 'غیر ہموار زمین کو مثلثوں میں تقسیم کریں، ہر مثلث کے تینوں اضلاع (a, b, c) ناپیں اور تمام مثلثوں کا رقبہ جمع کریں۔',

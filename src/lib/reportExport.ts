@@ -282,7 +282,7 @@ export async function renderReportCanvas(payload: ReportPayload): Promise<HTMLCa
       ? 56 + diagramRows * diagramCardH + Math.max(0, diagramRows - 1) * diagramGap
       : 0;
 
-  const footerH = 90;
+  const footerH = 124;
   const totalHeight =
     pad +
     headerH +
@@ -671,7 +671,19 @@ export async function renderReportCanvas(payload: ReportPayload): Promise<HTMLCa
   ctx.fillText(
     'Abu-Hamad Grfx Area Calculator · Offline Survey Report',
     width / 2,
-    cursorY + 46
+    cursorY + 42
+  );
+
+  ctx.direction = isRtl ? 'rtl' : 'ltr';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#065F46';
+  ctx.font = `600 22px ${fontSans}`;
+  ctx.fillText(
+    lang === 'ur'
+      ? 'رہنمائی، مشورہ یا کاروباری ایپ بنوانے کے لیے واٹس ایپ: 03329106002 (Qudrat Ullah Khan)'
+      : 'Guidance, Consultation & Custom Business Apps · WhatsApp: 0332-9106002 (Qudrat Ullah Khan)',
+    width / 2,
+    cursorY + 84
   );
 
   return canvas;

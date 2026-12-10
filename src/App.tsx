@@ -8,6 +8,7 @@ import {
   FileDown,
   ImageDown,
   MapPin,
+  MessageCircle,
   Phone,
   Plus,
   RotateCcw,
@@ -25,6 +26,7 @@ import { UnitGuideView } from './components/UnitGuideView';
 import { type Language, TRANSLATIONS } from './lib/i18n';
 import {
   type StoredLicenseState,
+  buildGuidanceWhatsAppUrl,
   getPersistentDeviceId,
   loadLicenseState,
 } from './lib/licensing';
@@ -1116,8 +1118,22 @@ export default function App() {
 
         {activeTab === 'guide' && <UnitGuideView t={t} lang={lang} />}
 
-        <footer className="mt-8 border-t border-slate-200 pt-4 text-center text-xs text-slate-500">
-          Abu-Hamad Grfx · Area Calculator
+        <footer className="mt-8 border-t border-slate-200 pt-5 pb-2 text-center">
+          <div className="mx-auto max-w-xl rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3.5">
+            <p className="text-xs font-bold text-emerald-950">{t.guidanceHeading}</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{t.guidanceBody}</p>
+            <a
+              href={buildGuidanceWhatsAppUrl(t.guidanceWhatsAppPrefill)}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="mt-2.5 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>{t.guidanceBtn}</span>
+            </a>
+          </div>
+          <p className="mt-3 text-xs text-slate-500">Abu-Hamad Grfx · Area Calculator</p>
         </footer>
       </main>
 
