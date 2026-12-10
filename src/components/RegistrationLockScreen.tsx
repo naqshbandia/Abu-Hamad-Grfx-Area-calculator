@@ -12,6 +12,7 @@ import {
   User,
 } from 'lucide-react';
 import type { Language, TranslationStrings } from '../lib/i18n';
+import { AppMenuDrawer } from './AppMenuDrawer';
 import {
   LICENSE_CONFIG,
   type StoredLicenseState,
@@ -152,14 +153,15 @@ export const RegistrationLockScreen: React.FC<RegistrationLockScreenProps> = ({
   return (
     <div className="min-h-screen bg-slate-100 px-3 py-6 text-slate-900 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-lg space-y-4">
-        {/* Top Brand + Language Switcher */}
+        {/* Top Menu + Brand + Language Switcher */}
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <AppMenuDrawer lang={lang} t={t} onChangeLang={onChangeLang} />
             <img
               src="/pwa-192x192.png"
               alt="Abu-Hamad Grfx"
               referrerPolicy="no-referrer"
-              className="h-11 w-11 shrink-0 rounded-xl border border-emerald-900/15"
+              className="h-10 w-10 shrink-0 rounded-xl border border-emerald-900/15"
             />
             <div className="min-w-0">
               <div className="truncate text-sm font-bold text-slate-900 sm:text-base">

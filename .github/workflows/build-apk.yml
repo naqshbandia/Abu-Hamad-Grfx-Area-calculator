@@ -31,9 +31,15 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies and build web app
+        env:
+          VITE_APP_VERSION: 1.0.${{ github.run_number }}
+          VITE_GITHUB_REPO: ${{ github.repository }}
         run: |
+          python3 scripts/extract-archive-icons.py || true
           npm install --legacy-peer-deps
           npm run build
+          mkdir -p release-apk
+          python3 -c "import os, zipfile; z=zipfile.ZipFile('release-apk/ota-bundle.zip','w',zipfile.ZIP_DEFLATED); [z.write(os.path.join(r,f), os.path.relpath(os.path.join(r,f),'dist')) for r,_,fs in os.walk('dist') for f in fs]; z.close()"
 
       - name: Install Capacitor Android tooling
         run: |
@@ -85,20 +91,23 @@ jobs:
           mkdir -p release-apk
           cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Abu-Hamad-Grfx-Area-Calculator.apk
 
-      - name: Upload APK to GitHub Actions Artifacts
+      - name: Upload APK and OTA Bundle to GitHub Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Abu-Hamad-Grfx-Area-Calculator-APK
-          path: release-apk/Abu-Hamad-Grfx-Area-Calculator.apk
+          path: |
+            release-apk/Abu-Hamad-Grfx-Area-Calculator.apk
+            release-apk/ota-bundle.zip
           retention-days: 30
 
-      - name: Publish APK to GitHub Releases
+      - name: Publish APK and Live Update Bundle to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
           gh release create "$TAG" \
             release-apk/Abu-Hamad-Grfx-Area-Calculator.apk \
+            release-apk/ota-bundle.zip \
             --title "Abu-Hamad Grfx Area Calculator ($TAG)" \
-            --notes "Offline bilingual land area calculator APK by Abu-Hamad Grfx." \
+            --notes "Offline bilingual land area calculator APK & Live OTA bundle by Abu-Hamad Grfx." \
             --latest

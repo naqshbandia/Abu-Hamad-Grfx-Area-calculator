@@ -119,6 +119,25 @@ export interface TranslationStrings {
   guidanceBody: string;
   guidanceBtn: string;
   guidanceWhatsAppPrefill: string;
+  otaUpdateReady: string;
+  otaApplyNow: string;
+  menuOpenLabel: string;
+  menuCloseLabel: string;
+  menuHeading: string;
+  menuAboutTitle: string;
+  menuFeaturesTitle: string;
+  menuPrivacyTitle: string;
+  menuShareAppTitle: string;
+  menuMoreAppsTitle: string;
+  menuShareCopied: string;
+  aboutModalHeading: string;
+  aboutModalBody: string[];
+  featuresModalHeading: string;
+  featuresItems: string[];
+  privacyModalHeading: string;
+  privacySections: { title: string; body: string }[];
+  moreAppsModalHeading: string;
+  moreAppsOpenBrowser: string;
   guideTitle: string;
   guideFormulaTitle: string;
   guideFormulaDesc: string;
@@ -245,9 +264,56 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     ownerPortalBtn: 'Owner Portal',
     guidanceHeading: 'Need guidance, consultation, or a custom business app?',
     guidanceBody: 'Contact Abu-Hamad Grfx on WhatsApp for help or fast digital systems for your business.',
-    guidanceBtn: 'WhatsApp: 0332-9106002',
+    guidanceBtn: 'Message on WhatsApp · Contact Us',
     guidanceWhatsAppPrefill:
       'Assalam-o-Alaikum Qudrat Ullah Bhai! I need guidance / consultation regarding Abu-Hamad Grfx Area Calculator or a custom business system.',
+    otaUpdateReady: 'New app update downloaded and ready',
+    otaApplyNow: 'Apply Now',
+    menuOpenLabel: 'Open menu',
+    menuCloseLabel: 'Close menu',
+    menuHeading: 'App Menu',
+    menuAboutTitle: 'About App (Introduction)',
+    menuFeaturesTitle: 'App Features',
+    menuPrivacyTitle: 'Privacy Policy & Terms',
+    menuShareAppTitle: 'Share App Link',
+    menuMoreAppsTitle: 'More Apps',
+    menuShareCopied: 'App download link copied!',
+    aboutModalHeading: 'About Abu-Hamad Grfx Area Calculator',
+    aboutModalBody: [
+      'Abu-Hamad Grfx Area Calculator is a fast, accurate, and 100% offline land-surveying mobile application designed for Patwaris, Revenue staff, Property Dealers, Civil Engineers, Surveyors, Contractors, and Landowners.',
+      'It enables effortless calculation of straight, angled, and irregular land plots by dividing them into triangles and measuring all three sides in any local or international scale.',
+      'Developed by Qudrat Ullah Khan (Abu-Hamad Grfx) with bilingual Urdu & English support, HD PDF/JPG reporting, and permanent local plot archiving.',
+    ],
+    featuresModalHeading: 'App Key Features',
+    featuresItems: [
+      '100% Offline Survey Tool: Works everywhere in the field without internet once activated.',
+      'Irregular Land Precision: Divide any plot into triangles and calculate exact area from all three sides.',
+      '7 Measurement Scales: Supports Feet, Feet & Inches, Meters, Yards (Gaz), Inches, Centimeters, and Karam (5.5 ft).',
+      'Standard & Housing Marla: Automatic Kanal, Marla, Sarsai, Sq.Ft, Sq.m, Sq.yd, and Acre conversions for both 272.25 and 225 Sq.Ft standards.',
+      'HD PDF & JPG Survey Reports: Includes client name, mobile number, plot name, full triangle table, and scaled triangle geometry diagrams.',
+      'Offline Record Keeper: Save unlimited plots locally with instant search by name, mobile, or plot.',
+    ],
+    privacyModalHeading: 'Privacy Policy & Data Safety',
+    privacySections: [
+      {
+        title: '1. Local & Offline Data Storage',
+        body: 'All calculations, plot records, and client details are stored strictly locally on your device. We do not collect, upload, or sell your personal land survey data.',
+      },
+      {
+        title: '2. Device Activation ID',
+        body: 'A 4-digit Device ID is generated from your device solely to verify your one-time lifetime license and protect against unauthorized copying.',
+      },
+      {
+        title: '3. Device Permissions',
+        body: 'Storage/File and Share permissions are used only when you export or share PDF/JPG reports or share the app link.',
+      },
+      {
+        title: '4. Support & Contact',
+        body: 'For any questions, guidance, or custom business apps, tap the Contact on WhatsApp button in the app menu or footer.',
+      },
+    ],
+    moreAppsModalHeading: 'More Apps · Abu-Hamad Grfx',
+    moreAppsOpenBrowser: 'Open in Browser',
     guideTitle: 'Survey Reference & Conversion Guide',
     guideFormulaTitle: 'Three-Side Triangle Area Formula',
     guideFormulaDesc: 'Divide irregular land plots into triangles, measure all three sides (a, b, c) of each triangle, then sum the individual areas.',
@@ -396,9 +462,56 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     ownerPortalBtn: 'ایڈمن کوڈ پینل',
     guidanceHeading: 'رہنمائی، مشورہ یا اپنے کاروبار کے لیے تیز سسٹم بنوانا چاہتے ہیں؟',
     guidanceBody: 'ایپ کے استعمال میں رہنمائی یا اپنے کاروبار کے لیے ڈیجیٹل سسٹم بنوانے کے لیے رابطہ کریں۔',
-    guidanceBtn: 'واٹس ایپ رابطہ: 0332-9106002',
+    guidanceBtn: 'واٹس ایپ پر رابطہ کریں · پیغام بھیجیں',
     guidanceWhatsAppPrefill:
       'السلام علیکم قدرت اللہ بھائی! مجھے Abu-Hamad Grfx Area Calculator کے حوالے سے رہنمائی / مشورہ درکار ہے۔',
+    otaUpdateReady: 'ایپ کی نئی اپڈیٹ ڈاؤن لوڈ ہو چکی ہے',
+    otaApplyNow: 'ابھی لاگو کریں',
+    menuOpenLabel: 'مینو کھولیں',
+    menuCloseLabel: 'مینو بند کریں',
+    menuHeading: 'ایپ مینو',
+    menuAboutTitle: 'ایپ کا تعارف',
+    menuFeaturesTitle: 'ایپ کی خصوصیات',
+    menuPrivacyTitle: 'پرائیویسی پالیسی اور شرائط',
+    menuShareAppTitle: 'ایپ کا لنک شیئر کریں',
+    menuMoreAppsTitle: 'ہماری دیگر ایپس (More Apps)',
+    menuShareCopied: 'ایپ کا ڈاؤن لوڈ لنک کاپی ہو گیا!',
+    aboutModalHeading: 'ابو حماد گرافکس ایریا کیلکولیٹر کا تعارف',
+    aboutModalBody: [
+      'ابو حماد گرافکس ایریا کیلکولیٹر ایک تیز، مستند اور 100% آف لائن زمینی پیمائش کی ایپ ہے جو خاص طور پر محکمہ مال، پٹواری صاحبان، پراپرٹی ڈیلرز، سول انجینئرز، سروےئرز، کنٹریکٹرز اور زمیندار حضرات کے لیے تیار کی گئی ہے۔',
+      'اس کی مدد سے آپ کسی بھی سیدھے، ٹیڑھے یا غیر ہموار پلاٹ اور کھیت کو مثلثوں میں تقسیم کر کے تینوں اضلاع سے سیکنڈوں میں درست رقبہ نکال سکتے ہیں۔',
+      'اسے قدرت اللہ خان (Abu-Hamad Grfx) نے آسان اردو اور انگلش زبان، ایچ ڈی PDF/JPG رپورٹس اور آف لائن ریکارڈ محفوظ کرنے کی سہولت کے ساتھ تیار کیا ہے۔',
+    ],
+    featuresModalHeading: 'ایپ کی اہم خصوصیات',
+    featuresItems: [
+      '100% آف لائن سہولت: ایک بار ایکٹیویشن کے بعد زندگی بھر انٹرنیٹ کے بغیر ہر جگہ کام کرتی ہے۔',
+      'ہر قسم کی زمین کی درست پیمائش: سیدھے اور ٹیڑھے پلاٹ یا کھیت کو مثلثوں میں تقسیم کر کے تینوں اضلاع سے درست رقبہ نکالیں۔',
+      '7 پیمائشی پیمانے: فٹ، فٹ اور انچ، میٹر، گز (یارڈ)، انچ، سینٹی میٹر اور کرم (5.5 فٹ) کی مکمل سپورٹ۔',
+      'کنال، مرلہ اور سرسائی: 272.25 اور 225 مربع فٹ دونوں معیارات کے مطابق خودکار کنورژن، نیز مربع میٹر، مربع گز اور ایکڑ کی تفصیل۔',
+      'ایچ ڈی PDF اور JPG رپورٹس: گاہک کا نام، موبائل نمبر، پلاٹ کی تفصیل، مکمل ٹیبل اور نقشہ جات کے ساتھ رپورٹ محفوظ اور شیئر کریں۔',
+      'آف لائن ریکارڈ اور سرچ: پلاٹوں کا ریکارڈ موبائل میں محفوظ رکھیں اور نام یا نمبر سے فوراً تلاش کریں۔',
+    ],
+    privacyModalHeading: 'پرائیویسی پالیسی اور ڈیٹا کی حفاظت',
+    privacySections: [
+      {
+        title: '1. آف لائن اور مقامی ڈیٹا اسٹوریج',
+        body: 'آپ کی تمام پیمائشیں، محفوظ پلاٹ اور گاہکوں کا ریکارڈ صرف آپ کے اپنے موبائل میں محفوظ رہتا ہے۔ ہم آپ کا ذاتی سروے ڈیٹا کسی سرور پر اپ لوڈ یا فروخت نہیں کرتے۔',
+      },
+      {
+        title: '2. ڈیوائس آئی ڈی اور لائسنس کی تصدیق',
+        body: 'چار ہندسوں کی ڈیوائس آئی ڈی صرف آپ کے لائف ٹائم لائسنس کی تصدیق اور حفاظت کے لیے استعمال ہوتی ہے۔',
+      },
+      {
+        title: '3. موبائل کی اجازتیں (Permissions)',
+        body: 'اسٹوریج اور شیئرنگ کی اجازت صرف اس وقت استعمال ہوتی ہے جب آپ PDF یا JPG رپورٹ محفوظ یا واٹس ایپ پر شیئر کرتے ہیں۔',
+      },
+      {
+        title: '4. رابطہ اور رہنمائی',
+        body: 'کسی بھی رہنمائی، مشورے یا اپنے کاروبار کے لیے ایپ بنوانے کے لیے مینو یا نیچے موجود واٹس ایپ رابطہ بٹن پر کلک کریں۔',
+      },
+    ],
+    moreAppsModalHeading: 'ہماری دیگر ایپس · Abu-Hamad Grfx',
+    moreAppsOpenBrowser: 'براؤزر میں کھولیں',
     guideTitle: 'زمینی پیمائش اور پیمانہ گائیڈ',
     guideFormulaTitle: 'تین اضلاع سے مثلث کا رقبہ نکالنے کا طریقہ',
     guideFormulaDesc: 'غیر ہموار زمین کو مثلثوں میں تقسیم کریں، ہر مثلث کے تینوں اضلاع (a, b, c) ناپیں اور تمام مثلثوں کا رقبہ جمع کریں۔',

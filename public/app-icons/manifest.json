@@ -1,0 +1,10 @@
+{
+  "abuhamadareacalculator": {
+    "icon": "/pwa-192x192.png",
+    "maskable": false
+  },
+  "chackcalculator": {
+    "icon": "/app-icons/chackcalculator.png",
+    "maskable": true
+  }
+}

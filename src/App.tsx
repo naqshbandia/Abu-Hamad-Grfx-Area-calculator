@@ -11,12 +11,14 @@ import {
   MessageCircle,
   Phone,
   Plus,
+  RefreshCw,
   RotateCcw,
   Save,
   Share2,
   User,
   X,
 } from 'lucide-react';
+import { AppMenuDrawer } from './components/AppMenuDrawer';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { RegistrationLockScreen } from './components/RegistrationLockScreen';
@@ -24,6 +26,12 @@ import { SavedPlotsView } from './components/SavedPlotsView';
 import { TriangleDiagram } from './components/TriangleDiagram';
 import { UnitGuideView } from './components/UnitGuideView';
 import { type Language, TRANSLATIONS } from './lib/i18n';
+import {
+  APP_VERSION,
+  type ReadyUpdateInfo,
+  applyLiveUpdateNow,
+  initAutoUpdater,
+} from './lib/autoUpdater';
 import {
   type StoredLicenseState,
   buildGuidanceWhatsAppUrl,
@@ -138,12 +146,16 @@ export default function App() {
   const [exportBusy, setExportBusy] = useState<'pdf' | 'jpg' | 'shareJpg' | null>(null);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [licenseState, setLicenseState] = useState<StoredLicenseState | null>(null);
+  const [readyUpdate, setReadyUpdate] = useState<ReadyUpdateInfo | null>(null);
 
   const formRef = useRef<HTMLFormElement | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const t = TRANSLATIONS[lang];
 
   useEffect(() => {
+    const cleanupUpdater = initAutoUpdater((info) => {
+      setReadyUpdate(info);
+    });
     let active = true;
     void getPersistentDeviceId().then((deviceId) => {
       if (!active) return;
@@ -151,6 +163,7 @@ export default function App() {
     });
     return () => {
       active = false;
+      cleanupUpdater();
     };
   }, []);
 
@@ -440,14 +453,17 @@ export default function App() {
       {/* Sticky 3-Zone Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-13 max-w-6xl items-center justify-between gap-4 px-3 sm:gap-8 sm:px-6">
-          {/* Zone 1: Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('calculator')}
-            className="text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer sm:text-base"
-          >
-            {t.appName}
-          </button>
+          {/* Zone 1: 3-Line Menu + Brand Wordmark */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <AppMenuDrawer lang={lang} t={t} onChangeLang={setLang} />
+            <button
+              type="button"
+              onClick={() => setActiveTab('calculator')}
+              className="text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer sm:text-base"
+            >
+              {t.appName}
+            </button>
+          </div>
 
           {/* Zone 2: Desktop Single-Line Navigation */}
           <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
@@ -502,6 +518,24 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-3 py-4 sm:px-6 lg:py-7">
+        {readyUpdate && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-900 px-4 py-3 text-white shadow-xs">
+            <div className="flex items-center gap-2.5 text-xs font-semibold sm:text-sm">
+              <RefreshCw className="h-4 w-4 shrink-0 text-emerald-300" />
+              <span>
+                {t.otaUpdateReady} (v{readyUpdate.version})
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void applyLiveUpdateNow(readyUpdate.bundleId)}
+              className="min-h-[36px] rounded-xl bg-white px-3.5 text-xs font-bold text-emerald-950 transition-colors hover:bg-emerald-50 cursor-pointer"
+            >
+              {t.otaApplyNow}
+            </button>
+          </div>
+        )}
+
         {/* Compact Header Card: Brand Icon + Abu-Hamad Grfx Area Calculator + Scale & Language Controls */}
         <section className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
@@ -535,38 +569,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Language, Scale, and Marla Standard Controls */}
+            {/* Scale and Marla Standard Controls */}
             <div className="flex flex-wrap items-end gap-2.5 sm:gap-3">
-              <div>
-                <span className="mb-1 block text-[11px] font-semibold text-slate-600">
-                  {t.languageLabel}
-                </span>
-                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setLang('en')}
-                    className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      lang === 'en'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    English
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLang('ur')}
-                    className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      lang === 'ur'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    اردو
-                  </button>
-                </div>
-              </div>
-
               <div className="min-w-[155px] flex-1 sm:flex-initial">
                 <label
                   htmlFor="unitScaleSelect"
@@ -1133,7 +1137,9 @@ export default function App() {
               <span>{t.guidanceBtn}</span>
             </a>
           </div>
-          <p className="mt-3 text-xs text-slate-500">Abu-Hamad Grfx · Area Calculator</p>
+          <p className="mt-3 text-xs text-slate-500">
+            Abu-Hamad Grfx · Area Calculator · v{APP_VERSION}
+          </p>
         </footer>
       </main>
 
