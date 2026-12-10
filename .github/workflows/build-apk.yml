@@ -75,7 +75,9 @@ jobs:
             > android/app/src/main/res/values/ic_launcher_background.xml
 
       - name: Sync web assets to Android project
-        run: npx cap sync android
+        run: |
+          npx cap sync android
+          python3 scripts/patch-android-sdk.py
 
       - name: Build Debug APK
         working-directory: android
@@ -84,7 +86,7 @@ jobs:
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           fi
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK output
         run: |
