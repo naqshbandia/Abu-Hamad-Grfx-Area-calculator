@@ -77,16 +77,12 @@ jobs:
       - name: Sync web assets to Android project
         run: |
           npx cap sync android
-          python3 scripts/patch-android-sdk.py
 
       - name: Build Debug APK
         working-directory: android
         run: |
-          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          fi
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon --console=plain
 
       - name: Rename APK output
         run: |
