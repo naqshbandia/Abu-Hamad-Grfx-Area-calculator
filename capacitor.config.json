@@ -1,0 +1,8 @@
+{
+  "appId": "com.abuhamadgrfx.areacalculator",
+  "appName": "Abu-Hamad Grfx",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#064E3B"
+  }
+}

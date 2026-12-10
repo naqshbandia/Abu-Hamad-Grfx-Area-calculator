@@ -1,0 +1,6 @@
+{
+  "name": "Heron Land Area Calculator",
+  "description": "Offline-capable bilingual English and Urdu scalene triangle land area calculator using Heron's Formula with Feet, Meters, Inches, Yards, and Kanal/Marla/Sarsai conversions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

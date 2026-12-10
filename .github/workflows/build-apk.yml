@@ -1,0 +1,104 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Abu-Hamad Grfx APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies and build web app
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Install Capacitor Android tooling
+        run: |
+          npm install --no-save --legacy-peer-deps @capacitor/cli@^6.2.0 @capacitor/android@^6.2.0
+          npx cap add android
+
+      - name: Apply Abu-Hamad Grfx app icons and colors
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+          declare -A LEGACY_SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
+          declare -A FG_SIZES=( ["mdpi"]=108 ["hdpi"]=162 ["xhdpi"]=216 ["xxhdpi"]=324 ["xxxhdpi"]=432 )
+
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            dir="android/app/src/main/res/mipmap-${density}"
+            mkdir -p "$dir"
+            ls_size=${LEGACY_SIZES[$density]}
+            fg_size=${FG_SIZES[$density]}
+
+            convert public/pwa-512x512.png -resize "${ls_size}x${ls_size}" "${dir}/ic_launcher.png"
+            convert public/pwa-512x512.png -resize "${ls_size}x${ls_size}" "${dir}/ic_launcher_round.png"
+            convert public/pwa-maskable-512x512.png -resize "${fg_size}x${fg_size}" "${dir}/ic_launcher_foreground.png"
+            convert -size "${fg_size}x${fg_size}" "xc:#0C5440" "${dir}/ic_launcher_background.png"
+          done
+
+          mkdir -p android/app/src/main/res/values
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="utf-8"?>' \
+            '<resources>' \
+            '    <color name="ic_launcher_background">#0C5440</color>' \
+            '</resources>' \
+            > android/app/src/main/res/values/ic_launcher_background.xml
+
+      - name: Sync web assets to Android project
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK output
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Abu-Hamad-Grfx-Area-Calculator.apk
+
+      - name: Upload APK to GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abu-Hamad-Grfx-Area-Calculator-APK
+          path: release-apk/Abu-Hamad-Grfx-Area-Calculator.apk
+          retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" \
+            release-apk/Abu-Hamad-Grfx-Area-Calculator.apk \
+            --title "Abu-Hamad Grfx Area Calculator ($TAG)" \
+            --notes "Offline bilingual land area calculator APK by Abu-Hamad Grfx." \
+            --latest

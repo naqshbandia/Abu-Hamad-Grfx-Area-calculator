@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "LicenseRecord": {
+      "title": "LicenseRecord",
+      "description": "Customer registration and lifetime activation record managed by the app owner.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full name of the registered customer."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Customer mobile number used for activation code generation."
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Persistent hardware/browser device identifier."
+        },
+        "unlockCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[0-9]+$",
+          "description": "Generated lifetime activation code bound to phone and deviceId."
+        },
+        "feeAmount": {
+          "type": "number",
+          "description": "Registration fee paid in PKR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "blocked"],
+          "description": "Current license status."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner/admin who issued the record."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional EasyPaisa transaction note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the license record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the license record was last updated."
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "deviceId",
+        "unlockCode",
+        "feeAmount",
+        "status",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Owner-configured registration fee and EasyPaisa contact settings.",
+      "type": "object",
+      "properties": {
+        "feeAmount": {
+          "type": "number",
+          "description": "Registration fee in PKR."
+        },
+        "easypaisaNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "EasyPaisa mobile account number."
+        },
+        "easypaisaName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "EasyPaisa account holder name."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "WhatsApp support number for sending activation requests."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were last updated."
+        }
+      },
+      "required": [
+        "feeAmount",
+        "easypaisaNumber",
+        "easypaisaName",
+        "whatsappNumber",
+        "ownerUid",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/LicenseRecord" },
+      "description": "Customer activation records with PII, strictly readable and writable only by the verified owner/admin."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Owner license fee and payment account settings."
+    }
+  }
+}
