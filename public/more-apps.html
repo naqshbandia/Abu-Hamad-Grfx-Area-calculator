@@ -63,11 +63,46 @@
         color: #a7f3d0;
       }
 
-      .status-line {
+      .status-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         margin-bottom: 12px;
+      }
+
+      .status-line {
         font-size: 12px;
         color: var(--muted);
         text-align: center;
+      }
+
+      .refresh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 34px;
+        padding: 5px 12px;
+        border-radius: 10px;
+        border: 1px solid #a7f3d0;
+        background: #ecfdf5;
+        color: #065f46;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .refresh-btn:hover {
+        background: #d1fae5;
+      }
+
+      .refresh-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
       }
 
       .app-grid {
@@ -243,7 +278,10 @@
         <p id="page-subtitle">کسی بھی ایپ کے آئیکن یا ڈاؤن لوڈ بٹن پر کلک کریں، یا شیئر بٹن سے دوستوں کو بھیجیں۔</p>
       </header>
 
-      <div id="status-line" class="status-line"></div>
+      <div class="status-row">
+        <div id="status-line" class="status-line"></div>
+        <button id="refresh-btn" type="button" class="refresh-btn">فوری ریفریش کریں</button>
+      </div>
 
       <main id="app-grid" class="app-grid"></main>
 
@@ -271,7 +309,7 @@
         // اس فولڈر میں موجود تمام APKs (اور ان کے ہم نام PNG/JPG آئیکن) خودکار یہاں آ جائیں گے!
         // =========================================================================
         var DEFAULT_ARCHIVE_ID = 'abu-hamad-area-calculator_202612';
-        var CACHE_KEY = 'abuhamad_archive_apps_cache_v1';
+        var CACHE_KEY = 'abuhamad_archive_apps_cache_v2';
 
         var params = new URLSearchParams(window.location.search);
         var isEn = params.get('lang') === 'en';
@@ -282,7 +320,10 @@
           subtitle: isEn
             ? 'Tap any app icon or Download button below, or tap Share Link to send to others.'
             : 'کسی بھی ایپ کے آئیکن یا ڈاؤن لوڈ بٹن پر کلک کریں، یا شیئر بٹن سے دوستوں کو بھیجیں۔',
-          loading: isEn ? 'Checking Archive.org library...' : 'ایپس کی فہرست لوڈ ہو رہی ہے...',
+          loading: isEn ? 'Refreshing live apps from Archive.org...' : 'Archive.org سے تازہ ایپس لوڈ ہو رہی ہیں...',
+          liveReady: isEn ? 'Live list updated' : 'تازہ فہرست لوڈ ہو گئی',
+          refreshBtn: isEn ? 'Refresh List' : 'فوری ریفریش کریں',
+          refreshingBtn: isEn ? 'Refreshing...' : 'تازہ ہو رہا ہے...',
           offlineNote: isEn
             ? 'Showing saved list (connect to internet to refresh newly uploaded apps).'
             : 'محفوظ فہرست دکھائی جا رہی ہے (نئی اپلوڈ کردہ ایپس کے لیے انٹرنیٹ آن کریں)۔',
@@ -314,16 +355,21 @@
         waBtn.href = copy.waHref;
 
         var statusEl = document.getElementById('status-line');
+        var refreshBtn = document.getElementById('refresh-btn');
         var gridEl = document.getElementById('app-grid');
+        refreshBtn.textContent = copy.refreshBtn;
 
         var FALLBACK_FILES = [
           { name: ' Abu-Hamad Area calculator.apk', size: '9094286' },
           { name: ' Chack Calculator.apk', size: '129652' },
+          { name: 'Khanqah-Darul-Falah (1).apk', size: '7400927' },
         ];
 
         var extractedIcons = {
           abuhamadareacalculator: { icon: '/pwa-192x192.png', maskable: false },
           chackcalculator: { icon: '/app-icons/chackcalculator.png', maskable: true },
+          khanqahdarulfalah1: { icon: '/app-icons/khanqahdarulfalah1.png', maskable: false },
+          khanqahdarulfalah: { icon: '/app-icons/khanqahdarulfalah1.png', maskable: false },
         };
 
         function formatBytes(rawSize) {
@@ -337,6 +383,7 @@
           return fileName
             .trim()
             .replace(/\.apk$/i, '')
+            .replace(/\s*\(\d+\)\s*$/, '')
             .replace(/[_-]+/g, ' ')
             .replace(/\s+/g, ' ')
             .trim();
@@ -445,17 +492,19 @@
           apkFiles.forEach(function (file) {
             var appTitle = cleanAppName(file.name);
             var key = normalizeKey(file.name);
+            var baseKey = key.replace(/\d+$/, '');
             var downloadUrl =
               'https://archive.org/download/' +
               encodeURIComponent(archiveId) +
               '/' +
               encodeURIComponent(file.name);
 
-            var iconUrl = imageMap[key] || '';
+            var iconUrl = imageMap[key] || imageMap[baseKey] || '';
             var isMaskable = false;
-            if (!iconUrl && extractedIcons[key]) {
-              iconUrl = extractedIcons[key].icon || '';
-              isMaskable = Boolean(extractedIcons[key].maskable);
+            var iconMeta = extractedIcons[key] || extractedIcons[baseKey];
+            if (!iconUrl && iconMeta) {
+              iconUrl = iconMeta.icon || '';
+              isMaskable = Boolean(iconMeta.maskable);
             }
             if (!iconUrl && key.indexOf('areacalculator') !== -1) {
               iconUrl = '/pwa-192x192.png';
@@ -550,43 +599,81 @@
 
         var latestFiles = getCachedFiles();
         renderApps(latestFiles);
-        statusEl.textContent = copy.loading;
 
-        fetch('/app-icons/manifest.json', { cache: 'no-store' })
-          .then(function (r) {
-            return r.ok ? r.json() : null;
-          })
-          .then(function (manifest) {
-            if (manifest && typeof manifest === 'object') {
-              Object.keys(manifest).forEach(function (k) {
-                extractedIcons[k] = manifest[k];
-              });
-              renderApps(latestFiles);
-            }
-          })
-          .catch(function () {});
+        function loadExtractedManifest() {
+          fetch('/app-icons/manifest.json?_t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (manifest) {
+              if (manifest && typeof manifest === 'object') {
+                Object.keys(manifest).forEach(function (k) {
+                  extractedIcons[k] = manifest[k];
+                });
+                renderApps(latestFiles);
+              }
+            })
+            .catch(function () {});
+        }
 
-        fetch('https://archive.org/metadata/' + encodeURIComponent(archiveId) + '/files', {
-          cache: 'no-store',
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            var files = Array.isArray(data && data.result) ? data.result : [];
-            if (files.length > 0) {
-              latestFiles = files;
-              saveCachedFiles(files);
-              renderApps(files);
-              statusEl.textContent = '';
-            } else {
+        function fetchArchiveFiles() {
+          var bust = Date.now();
+          return fetch(
+            'https://archive.org/metadata/' + encodeURIComponent(archiveId) + '/files?_t=' + bust,
+            { cache: 'no-store' }
+          )
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var files = Array.isArray(data && data.result) ? data.result : [];
+              if (files.length > 0) return files;
+              return fetch(
+                'https://archive.org/metadata/' + encodeURIComponent(archiveId) + '?_t=' + bust,
+                { cache: 'no-store' }
+              )
+                .then(function (r) {
+                  return r.ok ? r.json() : null;
+                })
+                .then(function (full) {
+                  return Array.isArray(full && full.files) ? full.files : [];
+                });
+            });
+        }
+
+        function refreshApps() {
+          statusEl.textContent = copy.loading;
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = copy.refreshingBtn;
+
+          loadExtractedManifest();
+
+          fetchArchiveFiles()
+            .then(function (files) {
+              if (files.length > 0) {
+                latestFiles = files;
+                saveCachedFiles(files);
+                renderApps(files);
+                var apkCount = files.filter(function (f) {
+                  return f && f.name && /\.apk$/i.test(f.name.trim());
+                }).length;
+                statusEl.textContent = copy.liveReady + ' (' + apkCount + ')';
+              } else {
+                statusEl.textContent = copy.offlineNote;
+              }
+            })
+            .catch(function () {
               statusEl.textContent = copy.offlineNote;
-            }
-          })
-          .catch(function () {
-            statusEl.textContent = copy.offlineNote;
-          });
+            })
+            .finally(function () {
+              refreshBtn.disabled = false;
+              refreshBtn.textContent = copy.refreshBtn;
+            });
+        }
+
+        refreshBtn.addEventListener('click', refreshApps);
+        refreshApps();
       })();
     </script>
   </body>

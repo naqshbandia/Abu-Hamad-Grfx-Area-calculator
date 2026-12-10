@@ -6,5 +6,13 @@
   "chackcalculator": {
     "icon": "/app-icons/chackcalculator.png",
     "maskable": true
+  },
+  "khanqahdarulfalah1": {
+    "icon": "/app-icons/khanqahdarulfalah1.png",
+    "maskable": false
+  },
+  "khanqahdarulfalah": {
+    "icon": "/app-icons/khanqahdarulfalah1.png",
+    "maskable": false
   }
 }

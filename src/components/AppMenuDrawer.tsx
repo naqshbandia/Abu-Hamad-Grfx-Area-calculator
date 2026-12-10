@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Menu,
   MessageCircle,
+  RotateCw,
   Share2,
   ShieldCheck,
   Sparkles,
@@ -33,6 +34,7 @@ export const AppMenuDrawer: React.FC<AppMenuDrawerProps> = ({ lang, t, onChangeL
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [shareCopied, setShareCopied] = useState(false);
+  const [moreAppsNonce, setMoreAppsNonce] = useState(() => Date.now());
 
   const isRtl = lang === 'ur';
 
@@ -79,6 +81,9 @@ export const AppMenuDrawer: React.FC<AppMenuDrawerProps> = ({ lang, t, onChangeL
 
   const openModal = (modal: ActiveModal) => {
     setDrawerOpen(false);
+    if (modal === 'moreApps') {
+      setMoreAppsNonce(Date.now());
+    }
     setActiveModal(modal);
   };
 
@@ -456,17 +461,28 @@ export const AppMenuDrawer: React.FC<AppMenuDrawerProps> = ({ lang, t, onChangeL
                   {t.moreAppsModalHeading}
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                aria-label={t.close}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-800 text-white hover:bg-emerald-700 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setMoreAppsNonce(Date.now())}
+                  aria-label="Refresh More Apps"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-800 text-white hover:bg-emerald-700 cursor-pointer"
+                >
+                  <RotateCw className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  aria-label={t.close}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-800 text-white hover:bg-emerald-700 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
             <iframe
-              src={`/more-apps.html?lang=${lang}`}
+              key={moreAppsNonce}
+              src={`/more-apps.html?lang=${lang}&t=${moreAppsNonce}`}
               title={t.moreAppsModalHeading}
               className="h-full w-full flex-1 border-0 bg-slate-100"
             />

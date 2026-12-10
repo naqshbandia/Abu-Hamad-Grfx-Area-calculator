@@ -183,7 +183,11 @@ def main():
                 with open(os.path.join(OUT_DIR, icon_file), "wb") as out_f:
                     out_f.write(png_bytes)
                 is_maskable = len(png_bytes) < 6000
-                manifest[key] = {"icon": f"/app-icons/{icon_file}", "maskable": is_maskable}
+                entry_meta = {"icon": f"/app-icons/{icon_file}", "maskable": is_maskable}
+                manifest[key] = entry_meta
+                base_key = re.sub(r"\d+$", "", key)
+                if base_key and base_key != key and base_key not in manifest:
+                    manifest[base_key] = entry_meta
                 print(f"Synced icon for {name.strip()} -> /app-icons/{icon_file} ({len(png_bytes)} bytes)")
         except Exception as exc:
             print(f"Skipped {name.strip()}: {exc}")
